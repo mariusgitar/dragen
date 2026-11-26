@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Til Vibeke</title>
+<style>
+  :root{--bg:#1f0b09;--card:#33130f;--ember:#ff6a2b;--gold:#ffc35a;--txt:#fbeee6;--mut:#c9a89c;--ok:#7fd08a;--no:#ff6b6b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{min-height:100vh;background:radial-gradient(ellipse at top,#4a1710 0%,var(--bg) 60%)}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:10px 0 16px}
+  header .drage{font-size:56px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,106,43,.6))}
+  h1{font-size:26px;margin-top:6px;letter-spacing:.5px}
+  header p{color:var(--mut);font-size:14px;margin-top:4px}
+  nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;position:sticky;top:8px;z-index:5}
+  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 14px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+  nav button.on{background:var(--ember);color:#fff}
+  section{display:none;margin-top:18px}
+  section.on{display:block}
+  .card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid rgba(255,140,80,.15)}
+  h2{font-size:20px;margin-bottom:8px}
+  h3{font-size:16px;margin-bottom:6px;color:var(--gold)}
+  p{line-height:1.5}
+  .mut{color:var(--mut);font-size:14px}
+  /* spill */
+  #game{position:relative;border-radius:16px;overflow:hidden;background:var(--card);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  canvas{display:block;width:100%;height:320px}
+  .hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;font-size:14px}
+  .bar{flex:1;height:10px;background:#000a;border-radius:6px;margin:0 10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3b2b,var(--gold));transition:width .1s}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(31,11,9,.88)}
+  .overlay h2{font-size:24px}
+  .overlay p{margin:8px 0 16px;color:var(--mut)}
+  .btn{border:0;background:var(--ember);color:#fff;font:700 16px inherit;font-family:inherit;padding:12px 26px;border-radius:999px;cursor:pointer;box-shadow:0 4px 18px rgba(255,106,43,.4)}
+  .btn.ghost{background:transparent;border:1px solid var(--ember);color:var(--ember);box-shadow:none}
+  .hint{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+  .toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:#000c;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+  /* guide */
+  .rule{display:flex;gap:12px}
+  .rule .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ember);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .ba{margin-top:10px;font-size:14px;display:grid;gap:6px}
+  .ba div{padding:8px 10px;border-radius:10px}
+  .ba .f{background:rgba(255,107,107,.12);border-left:3px solid var(--no)}
+  .ba .e{background:rgba(127,208,138,.12);border-left:3px solid var(--ok)}
+  .quiz .stmt{font-size:19px;font-style:italic;margin:12px 0 16px;min-height:56px}
+  .quiz .row{display:flex;gap:10px}
+  .quiz .row button{flex:1;border:0;padding:14px;border-radius:12px;font:700 15px inherit;font-family:inherit;cursor:pointer;color:#fff}
+  .yes{background:#2f7a3b}.nope{background:#a33333}
+  .verdict{margin-top:14px;padding:12px;border-radius:12px;background:#0005;display:none}
+  .verdict.show{display:block}
+  .prog{font-size:13px;color:var(--mut)}
+  /* avtale */
+  .contract{background:#f6ecd8;color:#2b1a12;border-radius:6px;padding:24px 20px;font-family:Georgia,"Times New Roman",serif;box-shadow:0 10px 30px #0008}
+  .contract h2{text-align:center;font-size:20px;margin-bottom:4px}
+  .contract .sub{text-align:center;font-size:13px;color:#6b5546;margin-bottom:16px}
+  .contract p{margin:10px 0;font-size:15px}
+  .contract b{color:#7a1d10}
+  .sig{display:flex;justify-content:space-between;margin-top:26px;gap:16px}
+  .sig div{flex:1;border-top:1px solid #2b1a12;padding-top:4px;font-size:12px;text-align:center}
+  .sig span{display:block;font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:26px;color:#1c2b6b;margin-bottom:-2px}
+  .stamp{display:inline-block;border:3px solid #a31f12;color:#a31f12;padding:4px 10px;transform:rotate(-8deg);font:800 13px system-ui;letter-spacing:1px;margin-top:16px;opacity:.85}
+  .counter{text-align:center;margin-top:18px}
+  .counter .big{font-size:44px;font-weight:800;color:var(--gold)}
+  footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="drage">🐉</div>
+    <h1>Til Vibeke</h1>
+    <p>a.k.a. Dragen · Overlevelsespakke for en hverdag uten Marius</p>
+  </header>
+
+  <nav>
+    <button class="on" data-t="spill">Drageløpet</button>
+    <button data-t="guide">Guiden</button>
+    <button data-t="avtale">Avtalen</button>
+  </nav>
+
+  <!-- SPILL -->
+  <section id="spill" class="on">
+    <div id="game">
+      <div class="hud"><span>⚡</span><div class="bar"><i id="energy"></i></div><span id="km">0,0 / 21,1 km</span></div>
+      <canvas id="cv"></canvas>
+      <div class="toast" id="toast"></div>
+      <div class="overlay" id="ov">
+        <h2>Drageløpet</h2>
+        <p>Halvmaraton. 21,1 km.<br>Ta gelen. 🟧 Unngå loopene. 🔁<br><span style="font-size:13px">(Marius er ikke her for å trekke deg ut lenger.)</span><br>Trykk øverst, i midten eller nederst for å bytte fil.</p>
+        <button class="btn" id="start">Start løpet</button>
+      </div>
+    </div>
+    <p class="hint">Tips fra trener: Når noen rekker deg en gel, så <b>tar du den</b>.</p>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide">
+    <div class="card">
+      <h2>Ting du ikke lenger kan si og gjøre</h2>
+      <p class="mut">… nå som Madelen er på plass. Hun er ung, hun er uskyldig, og hun har ikke 2 år og 8 måneder med kontekst.</p>
+    </div>
+
+    <div class="card rule"><div class="n">1</div><div>
+      <h3>Gå inn i rommet midt i en setning</h3>
+      <p>Marius hadde konteksten. Madelen har ikke det. Start med en hilsen, så tema, så poeng. I den rekkefølgen.</p>
+      <div class="ba"><div class="f">«…og det synes jeg er ganske teit ikke sant?»</div><div class="e">«Hei! HHar du tid til at jeg kan sparre?»</div></div>
+    </div></div>
+
+    <div class="card rule"><div class="n">2</div><div>
+      <h3>Gå i loop</h3>
+      <p>Samme tema, runde fire. Før var det Marius som trakk deg ut. Madelen vet ikke at det er en loop. Hun tror det er en ny samtale. Hun kommer til å <i>svare</i>.</p>
+      <div class="ba"><div class="f">«Men altså, er du ikke enig…»</div><div class="e">Stopp. Si det høyt: «Jeg er i loop.» Spør Kristian hva neste steg er. Han har fått instrukser.</div></div>
+    </div></div>
+
+    <div class="card rule"><div class="n">3</div><div>
+      <h3>Sladre</h3>
+      <p>Madelen har ikke sikkerhetsklarering ennå. All sladder kan heretter rutes til Sandefjord. Ring Marius.</p>
+    </div></div>
+
+    <div class="card rule"><div class="n">4</div><div>
+      <h3>Stille diagnoser</h3>
+      <p>Du er leder, ikke fastlege. «Jeg tror han har en diagnose» er ikke en ledervurdering.</p>
+    </div></div>
+
+    <div class="card rule"><div class="n">5</div><div>
+      <h3>Kommentere folks øyne</h3>
+      <p>«Han hadde så vakre øyne» er heretter kun tillatt i telefonsamtaler med Marius. Han er fortsatt et trygt rom.</p>
+    </div></div>
+
+    <div class="card rule"><div class="n">6</div><div>
+      <h3>Forvente at noen fullfører setningene dine</h3>
+      <p>Madelen kan ikke det. Ikke ennå. Gi henne hele setningen. Kanskje med punktum. Kristian har begynt å svare på epost</p>
+    </div></div>
+
+    <div class="card rule"><div class="n">7</div><div>
+      <h3>Takke nei til gel</h3>
+      <p>Gjelder også mat generelt. Lunsj er ikke valgfritt. Kjelleren er ikke et sted man besøker frivillig.</p>
+    </div></div>
+
+    <div class="card quiz" id="quiz">
+      <h2>Drøyhetssjekken 🌡️</h2>
+      <p class="prog" id="qprog"></p>
+      <div class="stmt" id="qstmt"></div>
+      <div class="row" id="qbtns"><button class="yes" data-a="1">Kan si ✅</button><button class="nope" data-a="0">Kan ikke si ❌</button></div>
+      <div class="verdict" id="qverd"></div>
+    </div>
+  </section>
+
+  <!-- AVTALE -->
+  <section id="avtale">
+    <div class="contract">
+      <h2>Intensjonsavtale</h2>
+      <div class="sub">om fremtidig etablering av konsulenthus</div>
+      <p><i>Etter 2 år og 8 måneder med fagsparring, setningsfullføring og loop-avbrytelser erklærer partene følgende:</i></p>
+      <p><b>§ 1</b> Partene fullfører hverandres setninger. Én fullført setning regnes som én fakturerbar time.</p>
+      <p><b>§ 2</b> Drøyhet anerkjennes som kjernekompetanse, ikke som HR-sak. (Gjelder kun i eget byrå.)</p>
+      <p><b>§ 3</b> Partner D. forplikter seg til å ta imot gel, mat og hvile når dette tilbys.</p>
+      <p><b>§ 4</b> Grunnleggerreserven (vedlagt) åpnes den dagen byrået stiftes. Tidligere åpning krever begge parters signatur og en veldig god grunn.</p>
+      <p><b>§ 5</b> Byråets navn bestemmes over en annen flaske. Ikke denne.</p>
+      <p><b>§ 6</b> Avtalen gjelder uavhengig av kommunegrenser. Tønsberg–Sandefjord er 25 minutter.</p>
+      <p><b>§ 7</b> Kristian er tilbudt egen avtale. Partene forplikter seg til å lese hans ROS-analyse og ta den på alvor. Litt.</p>
+      <div class="sig">
+        <div><span>Marius</span>Partner M.</div>
+        <div><span>Vibeke</span>Partner D.</div>
+      </div>
+      <div style="text-align:center"><div class="stamp">INNGÅTT 27.11.2026</div></div>
+    </div>
+
+    <div class="card counter">
+      <h3>Grunnleggerreserven har lagret i</h3>
+      <div class="big" id="days">0</div>
+      <p class="mut" id="dayslbl">dager</p>
+      <p class="mut" style="margin-top:8px">Den blir bare bedre. Det blir vi også.</p>
+    </div>
+  </section>
+
+  <footer>Takk for nåtiden. Vi ses i fremtiden. 🔥<br>– Marius</footer>
+</div>
+
+<script>
+// Tabs
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  if(b.dataset.t==='spill') resize();
+});
+
+// ---------- Drageløpet ----------
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const ov=document.getElementById('ov'),eBar=document.getElementById('energy'),kmEl=document.getElementById('km'),toastEl=document.getElementById('toast');
+let W=0,H=0,dpr=1;
+function resize(){dpr=window.devicePixelRatio||1;const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!running)drawScene();}
+window.addEventListener('resize',resize);
+const laneY=i=>H*(0.2+0.3*i);
+let running=false,lane=1,dy=0,energy=100,km=0,objs=[],spawnT=0,last=0,speed=0,hit=0,toastT;
+const GOAL=21.1;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),1100);}
+const gelMsg=['Nam!','Se, det gikk fint.','Dette er vekst.','Treneren er stolt.','Energi! ⚡','Hvem visste?'];
+const zMsg=['Loop! Vi har snakket om dette.','Ikke den igjen…','Runde fire av samme tema 🔁','Vi landet jo den!','Hvem trekker deg ut nå?'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function start(){lane=1;dy=laneY(1);energy=100;km=0;objs=[];spawnT=0;speed=220;hit=0;running=true;ov.style.display='none';last=performance.now();requestAnimationFrame(loop);}
+function end(win){running=false;ov.style.display='flex';
+  ov.innerHTML=win
+   ?'<h2>🏅 21,1 km!</h2><p>Fullført – og du tok gelen underveis.<br>Historisk øyeblikk. Ingen kjeller i dag.</p><button class="btn" id="start">Løp igjen</button>'
+   :'<h2>🕳️ Kjelleren.</h2><p>Du takket nei til gel. Igjen.<br>Kom deg til '+km.toFixed(1).replace('.',',')+' km.</p><button class="btn" id="start">Prøv igjen – med gel</button>';
+  document.getElementById('start').onclick=start;}
+document.getElementById('start').onclick=start;
+function setLane(l){lane=Math.max(0,Math.min(2,l));}
+cv.addEventListener('pointerdown',e=>{if(!running)return;const r=cv.getBoundingClientRect();const y=e.clientY-r.top;setLane(y<H/3?0:y<2*H/3?1:2);});
+document.addEventListener('keydown',e=>{if(!running)return;if(e.key==='ArrowUp'){setLane(lane-1);e.preventDefault();}if(e.key==='ArrowDown'){setLane(lane+1);e.preventDefault();}});
+function loop(t){if(!running)return;const dt=Math.min(.05,(t-last)/1000);last=t;
+  speed+=dt*4;km+=dt*0.42;energy-=dt*(7+km*0.15);
+  dy+=(laneY(lane)-dy)*Math.min(1,dt*14);
+  spawnT-=dt;if(spawnT<=0){spawnT=0.55+Math.random()*0.35;const l=Math.floor(Math.random()*3);objs.push({x:W+30,l,type:Math.random()<0.55?'gel':'zombie'});}
+  for(const o of objs){o.x-=speed*dt;const oy=laneY(o.l);if(!o.done&&Math.abs(o.x-70)<30&&Math.abs(oy-dy)<28){o.done=true;
+    if(o.type==='gel'){energy=Math.min(100,energy+28);toast(pick(gelMsg));}else{energy-=22;hit=0.3;toast(pick(zMsg));}}}
+  objs=objs.filter(o=>o.x>-40&&!o.done);hit=Math.max(0,hit-dt);
+  eBar.style.width=Math.max(0,energy)+'%';kmEl.textContent=Math.min(km,GOAL).toFixed(1).replace('.',',')+' / 21,1 km';
+  drawScene();
+  if(energy<=0)return end(false);if(km>=GOAL)return end(true);
+  requestAnimationFrame(loop);}
+function drawScene(){if(!W)return;ctx.clearRect(0,0,W,H);
+  // bakgrunn: løype
+  for(let i=0;i<3;i++){ctx.fillStyle=i%2?'#3a1712':'#40190f';ctx.fillRect(0,laneY(i)-H*0.15,W,H*0.3);}
+  ctx.strokeStyle='rgba(255,195,90,.25)';ctx.setLineDash([16,14]);ctx.lineWidth=2;
+  const off=running?(performance.now()/1000*speed)%30:0;
+  for(let i=1;i<3;i++){const y=(laneY(i-1)+laneY(i))/2;ctx.beginPath();ctx.moveTo(-off,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.setLineDash([]);
+  // objekter
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const o of objs){const y=laneY(o.l);
+    if(o.type==='gel'){ctx.save();ctx.translate(o.x,y);ctx.rotate(-0.2);ctx.fillStyle='#ff8a1f';roundRect(-13,-18,26,36,6);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 10px system-ui';ctx.fillText('GEL',0,2);ctx.restore();}
+    else{ctx.font='30px system-ui';ctx.fillText('🔁',o.x,y);}}
+  // drage
+  ctx.save();ctx.translate(70,dy);if(hit>0)ctx.globalAlpha=0.5+0.5*Math.sin(hit*60);ctx.scale(-1,1);ctx.font='44px system-ui';ctx.fillText('🐉',0,0);ctx.restore();
+  ctx.globalAlpha=1;}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+requestAnimationFrame(()=>{resize();dy=laneY(1);drawScene();});
+
+// ---------- Drøyhetssjekken ----------
+const Q=[
+ ['«Hei! Har du to minutter? Trenger å sparre!»',1,'Hilsen, tema og spørsmål. Dette er gull. Ram det inn.'],
+ ['«…men det var jo det jeg sa til ham, så da må vi bare gjøre det ikke sant?»',0,'Midt i en setning. Madelen kom nettopp inn i rommet. Hun vet ikke hvem «ham» er.'],
+ ['«Men altså, altså jeg vet jeg skulle legge det fra med?»',0,'Loop. Dere landet dette for en halvtime siden. Og en time siden. Og i går'],
+ ['«Altså, hun er så flott.»',0,'Kun tillatt i utenfor arbeidstid.'],
+ ['«Men hun har jo en diagnose.»',0,'Du er leder, ikke fastlege.'],
+ ['«Ja takk, jeg tar gjerne en gel/drops/brødskive.»',1,'Historisk. Noen bør ta bilde.'],
+ ['«Du skulle hørt hva ..... sa på ledermøtet i går?»',0,'Sladder rutes nå til Sandefjord.'],
+ ['«Jeg går og spiser lunsj nå.»',1,'Fantastisk. Ta med deg dessert også.'],
+ ['«Jeg merker at jeg er i loop. Kan noen trekke meg ut?»',1,'Selvinnsikt på dette nivået er sjelden. Kristian er klar og titter opp fra eposten.'],
+];
+let qi=0,score=0;const qs=document.getElementById('qstmt'),qv=document.getElementById('qverd'),qp=document.getElementById('qprog'),qb=document.getElementById('qbtns');
+function showQ(){if(qi>=Q.length){qp.textContent='';qs.innerHTML='Du fikk <b>'+score+' av '+Q.length+'</b>.<br><span class="mut" style="font-style:normal;font-size:15px">'+(score===Q.length?'Klar for Madelen. Nesten mistenkelig.':score>=5?'Lovende. Men vi følger med.':'Madelen kommer til å trenge en egen guide. (Kristian har en ordbok.)')+'</span>';qb.innerHTML='<button class="yes" style="flex:1" id="qr">Ta testen igjen</button>';document.getElementById('qr').onclick=()=>{qi=0;score=0;qb.innerHTML='<button class="yes" data-a="1">Kan si ✅</button><button class="nope" data-a="0">Kan ikke si ❌</button>';bindQ();showQ();};qv.classList.remove('show');return;}
+  qp.textContent='Utsagn '+(qi+1)+' av '+Q.length;qs.textContent=Q[qi][0];qv.classList.remove('show');qb.querySelectorAll('button').forEach(b=>b.disabled=false);}
+function bindQ(){qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const right=+b.dataset.a===Q[qi][1];if(right)score++;
+  qv.innerHTML=(right?'✅ <b>Riktig.</b> ':'❌ <b>Feil.</b> ')+Q[qi][2]+'<br><button class="btn ghost" style="margin-top:10px;padding:8px 18px;font-size:14px" id="qn">Neste</button>';qv.classList.add('show');
+  qb.querySelectorAll('button').forEach(x=>x.disabled=true);document.getElementById('qn').onclick=()=>{qi++;showQ();};});}
+bindQ();showQ();
+
+// ---------- Teller ----------
+const d0=new Date('2026-11-27T00:00:00');const n=Math.max(0,Math.floor((Date.now()-d0)/864e5));
+document.getElementById('days').textContent=n;document.getElementById('dayslbl').textContent=n===1?'dag':'dager';
+</script>
+</body>
+</html>
