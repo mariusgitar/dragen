@@ -15,7 +15,7 @@
   h1{font-size:26px;margin-top:6px;letter-spacing:.5px}
   header p{color:var(--mut);font-size:14px;margin-top:4px}
   nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;position:sticky;top:8px;z-index:5}
-  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 14px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
   nav button.on{background:var(--ember);color:#fff}
   section{display:none;margin-top:18px}
   section.on{display:block}
@@ -64,6 +64,11 @@
   .stamp{display:inline-block;border:3px solid #a31f12;color:#a31f12;padding:4px 10px;transform:rotate(-8deg);font:800 13px system-ui;letter-spacing:1px;margin-top:16px;opacity:.85}
   .counter{text-align:center;margin-top:18px}
   .counter .big{font-size:44px;font-weight:800;color:var(--gold)}
+  .letter{background:#fbf6ee;color:#2a1d16;border-radius:6px;padding:26px 22px;box-shadow:0 10px 30px #0008;font-family:Georgia,"Times New Roman",serif}
+  .letter p{font-size:16px;line-height:1.6;margin:0 0 14px}
+  .letter .greet{font-size:20px;margin-bottom:16px}
+  .letter ul{margin:0 0 14px 18px}.letter li{font-size:16px;line-height:1.55;margin:4px 0}
+  .letter .sign{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:30px;color:#1c2b6b;margin-top:6px}
   footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 </style>
 </head>
@@ -79,6 +84,7 @@
     <button class="on" data-t="spill">Drageløpet</button>
     <button data-t="guide">Guiden</button>
     <button data-t="avtale">Avtalen</button>
+    <button data-t="takk">Takk</button>
   </nav>
 
   <!-- SPILL -->
@@ -106,7 +112,7 @@
     <div class="card rule"><div class="n">1</div><div>
       <h3>Gå inn i rommet midt i en setning</h3>
       <p>Marius hadde konteksten. Madelen har ikke det. Start med en hilsen, så tema, så poeng. I den rekkefølgen.</p>
-      <div class="ba"><div class="f">«…og det synes jeg er ganske teit ikke sant?»</div><div class="e">«Hei! HHar du tid til at jeg kan sparre?»</div></div>
+      <div class="ba"><div class="f">«…og det synes jeg er ganske teit ikke sant?»</div><div class="e">«Hei! Har du tid til at jeg kan sparre?»</div></div>
     </div></div>
 
     <div class="card rule"><div class="n">2</div><div>
@@ -122,7 +128,7 @@
 
     <div class="card rule"><div class="n">4</div><div>
       <h3>Stille diagnoser</h3>
-      <p>Du er leder, ikke fastlege. «Jeg tror han har en diagnose» er ikke en ledervurdering.</p>
+      <p>Du er leder, ikke fastlege. (Selv om du ofte ser folk tydeligere enn fastlegen gjør.)</p>
     </div></div>
 
     <div class="card rule"><div class="n">5</div><div>
@@ -132,13 +138,24 @@
 
     <div class="card rule"><div class="n">6</div><div>
       <h3>Forvente at noen fullfører setningene dine</h3>
-      <p>Madelen kan ikke det. Ikke ennå. Gi henne hele setningen. Kanskje med punktum. Kristian har begynt å svare på epost</p>
+      <p>Madelen kan ikke det. Ikke ennå. Gi henne hele setningen. Kanskje med punktum. Kristian har begynt å svare på e-post.</p>
     </div></div>
 
     <div class="card rule"><div class="n">7</div><div>
       <h3>Takke nei til gel</h3>
       <p>Gjelder også mat generelt. Lunsj er ikke valgfritt. Kjelleren er ikke et sted man besøker frivillig.</p>
     </div></div>
+
+    <div class="card" style="border-color:rgba(255,195,90,.45)">
+      <h2>Ting du aldri må slutte med</h2>
+      <p class="mut" style="margin-bottom:10px">Guiden over er tull (litt i hvertfall). Denne er ikke det.</p>
+      <div class="ba">
+        <div class="e">Å lese rommet og løfte folk til å bli bedre.</div>
+        <div class="e">Å være kynisk på riktig måte: varm med mennesker, skarp på hva som faktisk virker.</div>
+        <div class="e">Å møte folk som hele mennesker, med gode og mindre gode sider.</div>
+        <div class="e">Å le så mye at det nesten blir uprofesjonelt.</div>
+      </div>
+    </div>
 
     <div class="card quiz" id="quiz">
       <h2>Drøyhetssjekken 🌡️</h2>
@@ -161,7 +178,8 @@
       <p><b>§ 4</b> Grunnleggerreserven (vedlagt) åpnes den dagen byrået stiftes. Tidligere åpning krever begge parters signatur og en veldig god grunn.</p>
       <p><b>§ 5</b> Byråets navn bestemmes over en annen flaske. Ikke denne.</p>
       <p><b>§ 6</b> Avtalen gjelder uavhengig av kommunegrenser. Tønsberg–Sandefjord er 25 minutter.</p>
-      <p><b>§ 7</b> Kristian er tilbudt egen avtale. Partene forplikter seg til å lese hans ROS-analyse og ta den på alvor. Litt.</p>
+      <p><b>§ 7</b> Partner M. erkjenner at han har lært mer av Partner D. enn av noen annen leder. Dette er ikke tull.</p>
+      <p><b>§ 8</b> Kristian er tilbudt egen avtale. Partene forplikter seg til å lese hans ROS-analyse og ta den på alvor. Litt.</p>
       <div class="sig">
         <div><span>Marius</span>Partner M.</div>
         <div><span>Vibeke</span>Partner D.</div>
@@ -177,7 +195,21 @@
     </div>
   </section>
 
-  <footer>Takk for nåtiden. Vi ses i fremtiden. 🔥<br>– Marius</footer>
+  <!-- TAKK -->
+  <section id="takk">
+    <div class="letter">
+      <p class="greet">Vibeke.</p>
+      <p>Men sånn helt seriøst! Jeg har aldri hatt en bedre sjef, og jeg har aldri jobbet med noen som er blitt en så god venn.</p>
+      <p>Vi har gått i tospann i 2 år og 8 måneder. Jeg har lært masse av deg. Både faglig og personlig og kommer alltid til å ha en liten Vibeke bak øret som hjelper meg gjennom vanskelige rom og litt for ambisiøse presentasjoner. </p>
+   
+      <p>Det viktigste har likevel vært hvordan du har møtt meg: som hele meg, med de gode og de mindre gode sidene. Det har gjort at jeg har fått prøvd og feilet og lært.</p>
+      <p>Sammen med Kristian har dette vært verdens beste team. Vi har hatt latterkrampe nesten hver dag, og samtidig har vi dyttet hverandre faglig så vi alle har blitt bedre. Jeg har alltid visst at dere stilte opp når det trengtes.</p>
+      <p>Takk for at du var sjefen min. Også gleder jeg meg til å bli partneren din, en eller annen gang litt inn i fremtiden.</p>
+      <div class="sign">Marius</div>
+    </div>
+  </section>
+
+  <footer>Takk for nå. Vi ses i fremtiden. 🔥<br>– Marius</footer>
 </div>
 
 <script>
@@ -245,15 +277,14 @@ const Q=[
  ['«Hei! Har du to minutter? Trenger å sparre!»',1,'Hilsen, tema og spørsmål. Dette er gull. Ram det inn.'],
  ['«…men det var jo det jeg sa til ham, så da må vi bare gjøre det ikke sant?»',0,'Midt i en setning. Madelen kom nettopp inn i rommet. Hun vet ikke hvem «ham» er.'],
  ['«Men altså, altså jeg vet jeg skulle legge det fra med?»',0,'Loop. Dere landet dette for en halvtime siden. Og en time siden. Og i går'],
- ['«Altså, hun er så flott.»',0,'Kun tillatt i utenfor arbeidstid.'],
- ['«Men hun har jo en diagnose.»',0,'Du er leder, ikke fastlege.'],
+ ['«Altså, hun er så flott.»',0,'Kun tillatt utenfor arbeidstid.'],
  ['«Ja takk, jeg tar gjerne en gel/drops/brødskive.»',1,'Historisk. Noen bør ta bilde.'],
  ['«Du skulle hørt hva ..... sa på ledermøtet i går?»',0,'Sladder rutes nå til Sandefjord.'],
  ['«Jeg går og spiser lunsj nå.»',1,'Fantastisk. Ta med deg dessert også.'],
  ['«Jeg merker at jeg er i loop. Kan noen trekke meg ut?»',1,'Selvinnsikt på dette nivået er sjelden. Kristian er klar og titter opp fra eposten.'],
 ];
 let qi=0,score=0;const qs=document.getElementById('qstmt'),qv=document.getElementById('qverd'),qp=document.getElementById('qprog'),qb=document.getElementById('qbtns');
-function showQ(){if(qi>=Q.length){qp.textContent='';qs.innerHTML='Du fikk <b>'+score+' av '+Q.length+'</b>.<br><span class="mut" style="font-style:normal;font-size:15px">'+(score===Q.length?'Klar for Madelen. Nesten mistenkelig.':score>=5?'Lovende. Men vi følger med.':'Madelen kommer til å trenge en egen guide. (Kristian har en ordbok.)')+'</span>';qb.innerHTML='<button class="yes" style="flex:1" id="qr">Ta testen igjen</button>';document.getElementById('qr').onclick=()=>{qi=0;score=0;qb.innerHTML='<button class="yes" data-a="1">Kan si ✅</button><button class="nope" data-a="0">Kan ikke si ❌</button>';bindQ();showQ();};qv.classList.remove('show');return;}
+function showQ(){if(qi>=Q.length){qp.textContent='';qs.innerHTML='Du fikk <b>'+score+' av '+Q.length+'</b>.<br><span class="mut" style="font-style:normal;font-size:15px">'+(score===Q.length?'Klar for Madelen. Nesten mistenkelig.':score>=6?'Lovende. Men vi følger med.':'Madelen kommer til å trenge en egen guide. (Kristian har en ordbok.)')+'</span>';qb.innerHTML='<button class="yes" style="flex:1" id="qr">Ta testen igjen</button>';document.getElementById('qr').onclick=()=>{qi=0;score=0;qb.innerHTML='<button class="yes" data-a="1">Kan si ✅</button><button class="nope" data-a="0">Kan ikke si ❌</button>';bindQ();showQ();};qv.classList.remove('show');return;}
   qp.textContent='Utsagn '+(qi+1)+' av '+Q.length;qs.textContent=Q[qi][0];qv.classList.remove('show');qb.querySelectorAll('button').forEach(b=>b.disabled=false);}
 function bindQ(){qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const right=+b.dataset.a===Q[qi][1];if(right)score++;
   qv.innerHTML=(right?'✅ <b>Riktig.</b> ':'❌ <b>Feil.</b> ')+Q[qi][2]+'<br><button class="btn ghost" style="margin-top:10px;padding:8px 18px;font-size:14px" id="qn">Neste</button>';qv.classList.add('show');
